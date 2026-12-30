@@ -1,6 +1,7 @@
-import 'dart:js' as js;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'sound_web_bridge_stub.dart'
+    if (dart.library.js_interop) 'sound_web_bridge_web.dart' as web_bridge;
 
 class SoundService extends ChangeNotifier {
   static final SoundService _instance = SoundService._internal();
@@ -14,7 +15,7 @@ class SoundService extends ChangeNotifier {
     _isMuted = !_isMuted;
     if (kIsWeb) {
       try {
-        js.context.callMethod('setPortfolioMuted', [_isMuted]);
+        web_bridge.setPortfolioMuted(_isMuted);
       } catch (_) {}
     }
     notifyListeners();
@@ -53,7 +54,7 @@ class SoundService extends ChangeNotifier {
   void _triggerSound(String type) {
     if (kIsWeb) {
       try {
-        js.context.callMethod('playPortfolioSound', [type]);
+        web_bridge.playPortfolioSound(type);
       } catch (_) {}
     }
   }
